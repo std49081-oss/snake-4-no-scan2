@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnakeSafe - รู้เร็ว รอดไว ใน 3 คลิก</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased">
+
+    <header class="bg-slate-800 border-b border-slate-700 sticky top-0 z-50 shadow-md">
+        <div class="max-w-md mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="text-xl font-black tracking-wider text-white">SNAKE<span class="text-red-500">SAFE</span></span>
+            </div>
+            <span class="bg-red-500/20 text-red-400 text-xs px-2 py-1 rounded-full font-bold animate-pulse">
+                ฉุกเฉิน 24 ชม.
+            </span>
+        </div>
+    </header>
+
+    <main class="max-w-md mx-auto px-4 py-6 space-y-8 pb-24">
+
+        <section class="bg-red-600 rounded-2xl p-4 shadow-lg text-center space-y-3">
+            <h2 class="text-lg font-bold text-white flex items-center justify-center gap-2">
+                🚨 เจองูฉุกเฉิน? โทรสายด่วนฟรี
+            </h2>
+            <div class="grid grid-cols-2 gap-3">
+                <a href="tel:1669" class="bg-white text-red-600 font-black py-3 rounded-xl shadow active:scale-95 transition flex flex-col items-center justify-center">
+                    <span class="text-2xl">1669</span>
+                    <span class="text-xs font-normal text-slate-500">เจ็บป่วยฉุกเฉิน/งูกัด</span>
+                </a>
+                <a href="tel:199" class="bg-slate-950 text-white font-black py-3 rounded-xl shadow active:scale-95 transition flex flex-col items-center justify-center">
+                    <span class="text-2xl">199</span>
+                    <span class="text-xs font-normal text-slate-400">ดับเพลิงและกู้ภัย (จับงู)</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="bg-slate-800 border border-slate-700 rounded-2xl p-4 shadow-md space-y-4">
+            <div>
+                <h2 class="text-lg font-bold text-white">🔍 ระบบจำแนกงูเบื้องต้น</h2>
+                <p class="text-xs text-slate-400">เลือกคำตอบที่ใกล้เคียงที่สุดเพื่อประเมินความเสี่ยง</p>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">1. ลักษณะหัวงูเป็นอย่างไร?</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="selectOption('head', 'triangle')" id="btn-head-triangle" class="tree-btn p-3 bg-slate-700 hover:bg-slate-600 rounded-xl border border-transparent text-left transition">
+                            🔺 สามเหลี่ยม / ลูกศรชัดเจน
+                        </button>
+                        <button onclick="selectOption('head', 'round')" id="btn-head-round" class="tree-btn p-3 bg-slate-700 hover:bg-slate-600 rounded-xl border border-transparent text-left transition">
+                            🟢 มนกลม / เรียวยาว
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">2. พฤติกรรมหรือลวดลายเด่นชัด?</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="selectOption('pattern', 'hood')" id="btn-pattern-hood" class="tree-btn p-3 bg-slate-700 hover:bg-slate-600 rounded-xl border border-transparent text-left transition text-sm">
+                            🖐️ แผ่แม่เบี้ย / ขู่ฟ่อ
+                        </button>
+                        <button onclick="selectOption('pattern', 'stripes')" id="btn-pattern-stripes" class="tree-btn p-3 bg-slate-700 hover:bg-slate-600 rounded-xl border border-transparent text-left transition text-sm">
+                            🏁 ลายปล้อง (ขาว-ดำ / เหลือง-ดำ)
+                        </button>
+                        <button onclick="selectOption('pattern', 'green_red')" id="btn-pattern-green_red" class="tree-btn p-3 bg-slate-700 hover:bg-slate-600 rounded-xl border border-transparent text-left transition text-sm">
+                            🟢 ตัวเขียว แต่หางสีน้ำตาลแดง
+                        </button>
+                        <button onclick="selectOption('pattern', 'plain')" id="btn-pattern-plain" class="tree-btn p-3 bg-slate-700 hover:bg-slate-600 rounded-xl border border-transparent text-left transition text-sm">
+                            🟤 สีเรียบๆ / ลายทางยาว / ลายตาข่าย
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tree-result" class="hidden p-4 rounded-xl border transition-all duration-300">
+                </div>
+        </section>
+
+        <section class="space-y-3">
+            <h2 class="text-lg font-bold text-white">🩹 วิธีปฐมพยาบาลเมื่อโดนงูกัดที่ถูกต้อง</h2>
+            <div class="bg-slate-800 border border-slate-700 rounded-2xl p-4 space-y-3 text-sm">
+                <div class="flex gap-3 items-start text-emerald-400">
+                    <span class="text-lg">✅</span>
+                    <div>
+                        <strong class="text-white block">สิ่งที่ควรทำ:</strong>
+                        ล้างแผลด้วยน้ำสะอาด พยายามให้ส่วนที่โดนกัดเคลื่อนไหวน้อยที่สุด (ดามไม้ไว้ได้จะดีมาก) และรีบนำส่งโรงพยาบาลทันทีพร้อมจำลักษณะงู
+                    </div>
+                </div>
+                <hr class="border-slate-700">
+                <div class="flex gap-3 items-start text-red-400">
+                    <span class="text-lg">❌</span>
+                    <div>
+                        <strong class="text-white block">ห้ามทำเด็ดขาด (ความเชื่อผิดๆ):</strong>
+                        ห้ามขันชะเนาะรัดตึงรัดแน่น, ห้ามใช้มีดกรีดแผล, ห้ามใช้ปากดูดพิษ และห้ามดื่มเหล้าหรือกินยาแก้ปวดที่มีฤทธิ์กดประสาท
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-3">
+            <div class="flex justify-between items-center">
+                <h2 class="text-lg font-bold text-white">🛡️ สินค้าป้องกันงูเข้าบ้าน</h2>
+                <span class="text-xs text-slate-500">แนะนำโดยผู้เชี่ยวชาญ</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-slate-800 border border-slate-700 rounded-xl p-3 flex flex-col justify-between shadow-sm">
+                    <div class="space-y-2">
+                        <div class="w-full h-28 bg-slate-700 rounded-lg flex items-center justify-center text-3xl">🧪</div>
+                        <h3 class="text-xs font-bold text-slate-200 line-clamp-2">สเปรย์สมุนไพรฉีดไล่งูและสัตว์เลื้อยคลาน สูตรเข้มข้น ไม่เป็นอันตรายต่อสัตว์เลี้ยง</h3>
+                    </div>
+                    <div class="mt-3 pt-2 border-t border-slate-700 flex items-center justify-between">
+                        <span class="text-emerald-400 font-bold text-sm">฿250</span>
+                        <a href="https://shopee.co.th" target="_blank" class="bg-red-500 hover:bg-red-600 text-white text-[11px] font-bold px-2 py-1 rounded transition">ไปที่ร้านค้า</a>
+                    </div>
+                </div>
+                <div class="bg-slate-800 border border-slate-700 rounded-xl p-3 flex flex-col justify-between shadow-sm">
+                    <div class="space-y-2">
+                        <div class="w-full h-28 bg-slate-700 rounded-lg flex items-center justify-center text-3xl">🛠️</div>
+                        <h3 class="text-xs font-bold text-slate-200 line-clamp-2">ไม้จับงูสแตนเลสแบบหนาพิเศษ ล็อคหัวได้ ปลอดภัยต่อผู้ใช้งาน ยาว 1.2 เมตร</h3>
+                    </div>
+                    <div class="mt-3 pt-2 border-t border-slate-700 flex items-center justify-between">
+                        <span class="text-emerald-400 font-bold text-sm">฿490</span>
+                        <a href="https://shopee.co.th" target="_blank" class="bg-red-500 hover:bg-red-600 text-white text-[11px] font-bold px-2 py-1 rounded transition">ไปที่ร้านค้า</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 border-t border-slate-800 py-6 text-center text-xs text-slate-500 max-w-md mx-auto">
+        <p>© 2026 SnakeSafe Platform. ข้อมูลนี้ใช้เพื่อการศึกษาและการประเมินเบื้องต้นเท่านั้น หากเกิดเหตุฉุกเฉินควรติดต่อเจ้าหน้าที่ทันที</p>
+    </footer>
+
+    <script>
+        let userSelections = { head: null, pattern: null };
+
+        function selectOption(category, value) {
+            userSelections[category] = value;
+            
+            const buttons = document.querySelectorAll(`[id^="btn-${category}-"]`);
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-red-600', 'text-white', 'border-red-400');
+                btn.classList.add('bg-slate-700', 'text-slate-100', 'border-transparent');
+            });
+            
+            const selectedBtn = document.getElementById(`btn-${category}-${value}`);
+            selectedBtn.classList.remove('bg-slate-700', 'text-slate-100', 'border-transparent');
+            selectedBtn.classList.add('bg-red-600', 'text-white', 'border-red-400');
+
+            evaluateDecisionTree();
+        }
+
+        function evaluateDecisionTree() {
+            if (!userSelections.head || !userSelections.pattern) return;
+
+            const resultBox = document.getElementById('tree-result');
+            resultBox.classList.remove('hidden');
+            
+            let statusHTML = '';
+
+            if (userSelections.pattern === 'hood') {
+                statusHTML = `
+                    <div class="text-red-400 font-black text-base mb-1">🚨 อันตรายระดับสูงสุด: กลุ่มงูเห่า / งูจงอาง (มีพิษร้ายแรง)</div>
+                    <p class="text-xs text-slate-300">งูสามารถแผ่แม่เบี้ยขู่ได้ มีพิษทำลายระบบประสาท ห้ามเข้าใกล้เด็ดขาด และรีบโทรแจ้ง 199 ทันที</p>
+                `;
+                resultBox.className = "p-4 rounded-xl border border-red-500/50 bg-red-950/40";
+            } else if (userSelections.head === 'triangle' && userSelections.pattern === 'green_red') {
+                statusHTML = `
+                    <div class="text-amber-400 font-black text-base mb-1">⚠️ อันตราย: กลุ่มงูเขียวหางไหม้ (มีพิษ)</div>
+                    <p class="text-xs text-slate-300">หัวเป็นสามเหลี่ยมชัดเจน หางสีน้ำตาลแดง มีพิษต่อระบบโลหิต ทำให้บวมช้ำ แนะนำให้หลีกเลี่ยง</p>
+                `;
+                resultBox.className = "p-4 rounded-xl border border-amber-500/50 bg-amber-950/40";
+            } else if (userSelections.pattern === 'stripes') {
+                statusHTML = `
+                    <div class="text-red-400 font-black text-base mb-1">🚨 อันตรายมาก: กลุ่มงูสามเหลี่ยม / งูทับสมิงคลา (มีพิษร้ายแรง)</div>
+                    <p class="text-xs text-slate-300">งูที่มีลายปล้องชัดเจน มักมีพิษทำลายระบบประสาทที่รุนแรงมาก ไม่ควรขยับตัวเข้าใกล้</p>
+                `;
+                resultBox.className = "p-4 rounded-xl border border-red-500/50 bg-red-950/40";
+            } else {
+                statusHTML = `
+                    <div class="text-emerald-400 font-black text-base mb-1">🟢 ประเมินเบื้องต้น: มีแนวโน้มเป็นงูไม่มีพิษ (เช่น งูสิง, งูเหลือม)</div>
+                    <p class="text-xs text-slate-300">แม้ประเมินว่าไม่มีพิษ แต่อาจกัดและสร้างแผลติดเชื้อได้ หรืออาจเป็นงูพิษที่มีลักษณะพิเศษ ห้ามจับด้วยมือเปล่า</p>
+                `;
+                resultBox.className = "p-4 rounded-xl border border-emerald-500/50 bg-emerald-950/40";
+            }
+
+            resultBox.innerHTML = statusHTML;
+        }
+    </script>
+</body>
+</html>
